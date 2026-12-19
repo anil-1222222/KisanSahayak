@@ -14,7 +14,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://kisansahayak-api.onrender.com"
+        "EXPO_PUBLIC_API_URL": "http://16.179.133.216:8000"
       }
     },
     "production": {
@@ -22,7 +22,7 @@
         "buildType": "app-bundle"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://kisansahayak-api.onrender.com"
+        "EXPO_PUBLIC_API_URL": "http://16.179.133.216:8000"
       }
     }
   },
