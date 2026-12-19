@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: kisansahayak-api
+    runtime: python
+    rootDir: backend-ai
+    plan: standard
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: KISANSAHAYAK_ENV
+        value: production
+      - key: KISANSAHAYAK_CORS_ORIGINS
+        value: "*"
+      - key: LLM_PROVIDER
+        value: auto
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: GROQ_VISION_MODEL
+        value: meta-llama/llama-4-scout-17b-16e-instruct
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: gpt-4o-mini
+      - key: LLM_BASE_URL
+        value: https://api.openai.com/v1
+      - key: DATA_GOV_IN_API_KEY
+        sync: false
